@@ -1,0 +1,161 @@
+{
+  "name": "rustcodeai",
+  "displayName": "RustCodeAI",
+  "description": "MLX 기반 Rust 코딩 어시스턴트 - AI 코드 리뷰, 테스트 생성, 리팩토링",
+  "version": "0.1.0",
+  "publisher": "yhc007",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yhc007/rustcodeai"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "rust",
+    "ai",
+    "mlx",
+    "code assistant",
+    "copilot"
+  ],
+  "activationEvents": [
+    "onLanguage:rust"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "rustcodeai.askCode",
+        "title": "RustCodeAI: Ask Question"
+      },
+      {
+        "command": "rustcodeai.explainCode",
+        "title": "RustCodeAI: Explain Code"
+      },
+      {
+        "command": "rustcodeai.generateTests",
+        "title": "RustCodeAI: Generate Tests"
+      },
+      {
+        "command": "rustcodeai.refactor",
+        "title": "RustCodeAI: Suggest Refactoring"
+      },
+      {
+        "command": "rustcodeai.generateDocs",
+        "title": "RustCodeAI: Generate Documentation"
+      },
+      {
+        "command": "rustcodeai.review",
+        "title": "RustCodeAI: Review Code"
+      },
+      {
+        "command": "rustcodeai.benchHint",
+        "title": "RustCodeAI: Find Performance Issues"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "rustcodeai.submenu",
+          "group": "rustcodeai",
+          "when": "editorLangId == rust"
+        }
+      ],
+      "rustcodeai.submenu": [
+        {
+          "command": "rustcodeai.askCode",
+          "group": "1_ask"
+        },
+        {
+          "command": "rustcodeai.explainCode",
+          "group": "1_ask"
+        },
+        {
+          "command": "rustcodeai.generateTests",
+          "group": "2_generate"
+        },
+        {
+          "command": "rustcodeai.generateDocs",
+          "group": "2_generate"
+        },
+        {
+          "command": "rustcodeai.refactor",
+          "group": "3_improve"
+        },
+        {
+          "command": "rustcodeai.review",
+          "group": "3_improve"
+        },
+        {
+          "command": "rustcodeai.benchHint",
+          "group": "3_improve"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "rustcodeai.submenu",
+        "label": "🦀 RustCodeAI"
+      }
+    ],
+    "configuration": {
+      "title": "RustCodeAI",
+      "properties": {
+        "rustcodeai.model": {
+          "type": "string",
+          "default": "7b",
+          "enum": ["1.5b", "7b", "14b"],
+          "description": "모델 크기 선택"
+        },
+        "rustcodeai.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "RustCodeAI CLI 경로 (비어있으면 PATH에서 찾음)"
+        },
+        "rustcodeai.streaming": {
+          "type": "boolean",
+          "default": true,
+          "description": "실시간 스트리밍 출력"
+        },
+        "rustcodeai.language": {
+          "type": "string",
+          "default": "ko",
+          "enum": ["ko", "en"],
+          "description": "출력 언어"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "rustcodeai.askCode",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorLangId == rust"
+      },
+      {
+        "command": "rustcodeai.generateTests",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorLangId == rust"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "typescript": "^5.3.0"
+  }
+}
